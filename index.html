@@ -5,6 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criar Araújo — Produção audiovisual e marketing | Campinas-SP</title>
 <meta name="description" content="Produção audiovisual, tráfego pago, social media e identidade visual em Campinas-SP. Fale com Kauan Araújo pelo WhatsApp.">
+<!-- ===== RASTREAMENTO — preencha os IDs abaixo (deixe "" para desativar) ===== -->
+<script>
+window.CA_TRACK = {
+  GA4_ID: "",          // Google Analytics 4 — ex.: "G-ABC123XYZ"
+  META_PIXEL_ID: "",   // Meta Pixel (Facebook/Instagram Ads) — ex.: "123456789012345"
+  CLARITY_ID: ""       // Microsoft Clarity (mapa de calor e gravações) — ex.: "abcd1234ef"
+};
+(function (c) {
+  if (c.GA4_ID) {
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GA4_ID; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', c.GA4_ID);
+  }
+  if (c.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', c.META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  if (c.CLARITY_ID) {
+    (function(c2,l,a,r,i,t,y){c2[a]=c2[a]||function(){(c2[a].q=c2[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",c.CLARITY_ID);
+  }
+  // Envia um evento para todas as ferramentas ativas
+  window.caTrack = function (name, params, pixelStandard) {
+    params = params || {};
+    try { if (window.gtag) gtag('event', name, params); } catch (e) {}
+    try { if (window.fbq) { pixelStandard ? fbq('track', pixelStandard, params) : fbq('trackCustom', name, params); } } catch (e) {}
+    try { if (window.clarity) clarity('event', name); } catch (e) {}
+  };
+})(window.CA_TRACK);
+</script>
 <link rel="icon" href="assets/logo-transparente.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;family=Great+Vibes&amp;display=swap">
@@ -534,7 +565,9 @@ Enviar pelo WhatsApp</a>
   function send(e){
     e.preventDefault();
     var r = buildUrl();
-    if (!r.ok){ document.getElementById('f-erro').hidden = false; return; }
+    if (!r.ok){ document.getElementById('f-erro').hidden = false; caTrack('formulario_erro'); return; }
+    var servs = Array.prototype.filter.call(pills, function(p){ return p.getAttribute('aria-pressed') === 'true'; }).map(function(p){ return p.textContent; }).join(', ');
+    caTrack('generate_lead', { servicos: servs, origem: 'formulario' }, 'Lead');
     window.open(r.url, '_blank', 'noopener');
   }
   document.getElementById('f-enviar').addEventListener('click', send);
@@ -578,6 +611,55 @@ Enviar pelo WhatsApp</a>
   }
   btn.addEventListener('click', play);
   scene.addEventListener('click', play);
+})();
+</script>
+<script>
+// ===== Eventos de rastreamento =====
+(function(){
+  function local(el){
+    var sec = el.closest('header, footer, section');
+    if (el.classList.contains('ca-pulse')) return 'botao_flutuante';
+    return sec ? (sec.id || sec.tagName.toLowerCase()) : 'pagina';
+  }
+  // Cliques em WhatsApp e Instagram
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href]'); if (!a || a.id === 'f-enviar') return;
+    if (a.href.indexOf('wa.me') > -1) caTrack('clique_whatsapp', { local: local(a) }, 'Contact');
+    else if (a.href.indexOf('instagram.com') > -1) caTrack('clique_instagram', { local: local(a) });
+  }, true);
+  // Começou a preencher o formulário (uma vez)
+  var started = false;
+  document.getElementById('ca-form').addEventListener('focusin', function(){
+    if (!started) { started = true; caTrack('formulario_inicio'); }
+  });
+  // Serviço aberto na Cena 01
+  document.querySelectorAll('[data-card]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.getAttribute('aria-expanded') === 'true') {
+        var t = b.querySelector('span[style*="font-size: 22px"]');
+        caTrack('servico_aberto', { servico: t ? t.textContent.trim() : b.getAttribute('data-card') });
+      }
+    });
+  });
+  // Aperte o play (portfólio)
+  var playDone = false;
+  function pf(){ if (!playDone) { playDone = true; caTrack('portfolio_play', {}, 'ViewContent'); } }
+  document.getElementById('pf-play').addEventListener('click', pf);
+  var sc = document.getElementById('cam-scene'); if (sc) sc.addEventListener('click', pf);
+  // Vídeos assistidos
+  document.querySelectorAll('figure video').forEach(function(v){
+    var fired = false;
+    v.addEventListener('play', function(){
+      if (fired) return; fired = true;
+      var cap = v.closest('figure').querySelector('figcaption');
+      caTrack('video_play', { video: cap ? Array.prototype.map.call(cap.querySelectorAll('span'), function(x){ return x.textContent.trim(); }).join(' — ') : '' });
+    });
+  });
+  // Rolagem até o contato
+  var contato = document.getElementById('contato'), seen = false;
+  if ('IntersectionObserver' in window && contato) new IntersectionObserver(function(ents, o){
+    if (ents[0].isIntersecting && !seen) { seen = true; caTrack('viu_contato'); o.disconnect(); }
+  }, { threshold: 0.3 }).observe(contato);
 })();
 </script>
 </body>
