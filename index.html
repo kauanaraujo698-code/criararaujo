@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Tag do Google (Google Tag Manager) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M5KZQFG3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXM7VQ49WY"></script>
+<script>
+  gtag('config', 'G-TXM7VQ49WY');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criar Araújo — Produção audiovisual e marketing | Campinas-SP</title>
@@ -8,24 +20,12 @@
 <!-- ===== RASTREAMENTO — preencha os IDs abaixo (deixe "" para desativar) ===== -->
 <script>
 window.CA_TRACK = {
-  GTM_ID: "GTM-M5KZQFG3",   // Google Tag Manager / tag do Google
-  GA4_ID: "G-TXM7VQ49WY", // Google Analytics 4 — ex.: "G-ABC123XYZ"
+  GA4_ID: "G-TXM7VQ49WY", // Google Analytics 4 (instalado no topo do <head>)
   META_PIXEL_ID: "",   // Meta Pixel (Facebook/Instagram Ads) — ex.: "123456789012345"
   CLARITY_ID: ""       // Microsoft Clarity (mapa de calor e gravações) — ex.: "abcd1234ef"
 };
 (function (c) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date());
-  if (c.GTM_ID) {
-    var m = document.createElement('script'); m.async = true;
-    m.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.GTM_ID; document.head.appendChild(m);
-  }
-  if (c.GA4_ID) {
-    var g = document.createElement('script'); g.async = true;
-    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.GA4_ID; document.head.appendChild(g);
-    gtag('config', c.GA4_ID);
-  }
+  // Tag do Google (GTM + GA4) fica no topo do <head>, como o Google pede.
   if (c.META_PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', c.META_PIXEL_ID); fbq('track', 'PageView');
