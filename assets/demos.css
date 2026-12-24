@@ -171,3 +171,34 @@
 .leadbox small{display:block;color:#6a758d;font-size:12px}
 .toast{position:absolute;right:16px;bottom:16px;z-index:5;background:#111;color:#fff;font-size:13px;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px -10px #000;transform:translateY(150%);transition:transform .4s var(--ease);max-width:300px}
 .toast.on{transform:none}
+.dframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.dfull{position:absolute;left:14px;bottom:14px;z-index:3;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:99px;background:rgba(0,0,0,.7);color:#fff;backdrop-filter:blur(6px)}
+.dbody{height:min(760px,82vh)}
+@media(max-width:700px){.dbody{height:640px}}
+.cd-busca{margin-top:10px;width:100%;background:rgba(0,0,0,.35);border:1px solid #ffffff22;border-radius:10px;padding:8px 10px;color:#fff;font:inherit;font-size:12.5px;outline:none}
+.cd-top b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:.04em}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.sheet.on{opacity:1;pointer-events:auto}
+.sh-in{width:100%;max-height:88%;overflow:auto;background:#181414;border-radius:22px 22px 0 0;padding:18px 16px 16px;transform:translateY(100%);transition:transform .4s var(--ease);position:relative}
+.sheet.on .sh-in{transform:none}
+.sh-x{position:absolute;right:12px;top:10px;font-size:22px;color:#aaa}
+.sh-ph{height:90px;border-radius:14px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 40% 35%,#6b2a17,#2a1512);margin-bottom:12px}
+.sh-in>b{font:800 18px var(--fd);display:block}
+.sh-in>small{display:block;color:#a99d92;font-size:12px;margin-top:4px}
+.sh-in h6{margin:14px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ff8a70}
+.ad{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a2322;font-size:13px}
+.ad span{flex:1}.ad em{font-style:normal;color:#ffb199;font-weight:700}
+.ad input{accent-color:#e0312b;width:16px;height:16px}
+.sh-in textarea,.sh-in .end{width:100%;background:#231d1c;border:1px solid #3a302e;border-radius:10px;color:#eee;font:inherit;font-size:12.5px;padding:9px;min-height:0;resize:none;outline:none}
+.sh-in textarea{height:54px}
+.sh-ft{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.qt{display:flex;align-items:center;gap:10px;background:#231d1c;border-radius:99px;padding:4px}
+.qt button{width:28px;height:28px;border-radius:50%;background:#332a28;font-weight:800}
+.sh-ok{flex:1;padding:12px;border-radius:12px;background:#e0312b;color:#fff;font-weight:800;font-size:13px}
+.sac .si{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #2a2322;font-size:13px}
+.si span{flex:1}.si small{display:block;color:#a99d92;font-size:11px}.si em{font-style:normal;font-weight:800;color:#ffb199}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{flex:1;padding:9px;border-radius:10px;background:#231d1c;font-size:12.5px;font-weight:700;color:#cfc6bc}
+.seg button.on{background:#e0312b;color:#fff}
+.tt2{font-size:11px;color:#a99d92;line-height:1.2}.tt2 b{font-size:15px;color:#fff}
+.zap .zm.in2{background:#1f2c34;margin-left:0;margin-top:8px;border-radius:2px 10px 10px 10px}
