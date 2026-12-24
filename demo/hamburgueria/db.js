@@ -1,4 +1,4 @@
-/* Forasteiros – camada de dados oficial (Supabase).
+/* Brasa Burger – camada de dados oficial (Supabase).
    Sem FO_CONFIG preenchido, roda o app em modo demonstração. */
 (() => {
   const C = window.FO_CONFIG || {};
@@ -124,7 +124,7 @@
     const id = box.id; box.id = id + '-real'; box.innerHTML = ''; box.style.height = '340px';
     const m = L.map(box).setView(loja, 14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
-    L.marker(loja).addTo(m).bindTooltip('Forasteiros', { permanent: true });
+    L.marker(loja).addTo(m).bindTooltip('Brasa Burger', { permanent: true });
     const pts = [loja];
     S.ent.filter(e => e.lat && e.lon && (id === 'livemap' || S.ped.some(p => p.ent === e.id))).forEach(e => {
       L.circleMarker([e.lat, e.lon], { radius: 11, color: '#fff', weight: 3, fillColor: e.on ? '#3b82f6' : '#71717a', fillOpacity: 1 }).addTo(m).bindTooltip(e.nome, { permanent: true }); pts.push([e.lat, e.lon]);
@@ -171,7 +171,7 @@
     document.getElementById('login').hidden = false;
     document.getElementById('lf').addEventListener('submit', async e => {
       e.preventDefault(); e.stopImmediatePropagation();
-      const f = e.target; let u = f.elements.u.value.trim(); if (!u.includes('@')) u += '@forasteiros.app';
+      const f = e.target; let u = f.elements.u.value.trim(); if (!u.includes('@')) u += '@brasaburger.app';
       const { error } = await sb.auth.signInWithPassword({ email: u, password: f.elements.p.value });
       if (error) return alertLogin('Usuário ou senha incorretos.');
       location.reload();

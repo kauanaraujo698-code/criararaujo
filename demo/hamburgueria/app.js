@@ -1,6 +1,6 @@
 
 {
-const K='fo_demo_v1';
+const K='bb_demo_v1';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -23,7 +23,7 @@ const tot=p=>sum(p.itens.map(i=>i.qtd*i.preco))+(+p.manual||0)+(+p.taxa||0);
 
 function seed(){
   const now=new Date();
-  const card=[['Forasteiro Clássico',32,'Burgers'],['Cheddar Bacon',38,'Burgers'],['Smash Duplo',36,'Burgers'],['Forasteiro Monstro',46,'Burgers'],['Combo Casal',89,'Combos'],['Combo Clássico',45,'Combos'],['Batata frita',18,'Porções'],['Onion rings',22,'Porções'],['Milkshake',19,'Bebidas'],['Refrigerante lata',6,'Bebidas'],['Refrigerante 2L',14,'Bebidas'],['Suco natural',9,'Bebidas']].map(([nome,preco,cat])=>({id:uid(),nome,preco,cat}));
+  const card=[['Brasa Clássico',32,'Burgers'],['Cheddar Bacon',38,'Burgers'],['Smash Duplo',36,'Burgers'],['Brasa Monstro',46,'Burgers'],['Combo Casal',89,'Combos'],['Combo Clássico',45,'Combos'],['Batata frita',18,'Porções'],['Onion rings',22,'Porções'],['Milkshake',19,'Bebidas'],['Refrigerante lata',6,'Bebidas'],['Refrigerante 2L',14,'Bebidas'],['Suco natural',9,'Bebidas']].map(([nome,preco,cat])=>({id:uid(),nome,preco,cat}));
   const ent=[{id:uid(),nome:'Marcos',tel:'(19) 98888-1111',por:4},{id:uid(),nome:'Juliana',tel:'(19) 97777-2222',por:4},{id:uid(),nome:'Rafael',tel:'(19) 96666-3333',por:5}];
   const nomes=['Ana Souza','Carlos Lima','Fernanda Rocha','João Pedro','Mariana Alves','Paulo Henrique','Rita Campos','Lucas Martins','Beatriz Nunes','Sérgio Dias','Patrícia Melo','Gustavo Reis'];
   const ruas=['Rua das Palmeiras','Av. Brasil','Rua Barão de Jaguara','Rua José Paulino','Av. Orosimbo Maia'];
@@ -43,7 +43,7 @@ function seed(){
       const e=entrega?ent[(i+d)%3]:null;
       let status=d>0?'entregue':['novo','preparo','saiu','entregue'][i%4];
       if(!entrega&&status=='saiu')status='entregue';
-      ped.push({id:uid(),num:++num,data:dt.getTime(),origem,tipo,cliente:nomes[(i*5+d)%nomes.length],tel:'(19) 9'+(8100+i*37+d*11)+'-'+(2000+i*113+d*7),end:entrega?ruas[(i+d)%5]+', '+(100+i*7)+' – Campo Belo':'',itens,manual:0,taxa:entrega?5:0,ent:e?e.id:'',forma:['pix','credito','debito','dinheiro'][(i+d)%4],pago:d>0?((i+d)%6!=0):(i%3!=1),status,obs:''});
+      ped.push({id:uid(),num:++num,data:dt.getTime(),origem,tipo,cliente:nomes[(i*5+d)%nomes.length],tel:'(19) 9'+(8100+i*37+d*11)+'-'+(2000+i*113+d*7),end:entrega?ruas[(i+d)%5]+', '+(100+i*7)+' – Centro':'',itens,manual:0,taxa:entrega?5:0,ent:e?e.id:'',forma:['pix','credito','debito','dinheiro'][(i+d)%4],pago:d>0?((i+d)%6!=0):(i%3!=1),status,obs:''});
     }
   }
   const lanc=[];
@@ -52,7 +52,7 @@ function seed(){
   L(5,9,'saida','Gás (2 botijões)','Insumos',240);L(3,9,'saida','Queijos e bacon','Insumos',150);L(1,10,'saida','Embalagens de lanche','Insumos',95);L(2,15,'entrada','Venda de bebidas no balcão (avulso)','Venda avulsa',84);
   const m=x=>now.getTime()-x*60000;
   const conv=[
-    {id:uid(),nome:'Ana Souza',tel:'(19) 98123-4410',nao:1,ped:0,msgs:[{de:'c',t:'Boa noite! Já estão abertos?',h:m(42)},{de:'e',t:'Boa noite, Ana! Sim, das 18h às 23h 🍔',h:m(40)},{de:'c',t:'Então quero 2 Cheddar Bacon e 1 refri lata. Entrega na Rua das Palmeiras, 120 – Campo Belo',h:m(6)}]},
+    {id:uid(),nome:'Ana Souza',tel:'(19) 98123-4410',nao:1,ped:0,msgs:[{de:'c',t:'Boa noite! Já estão abertos?',h:m(42)},{de:'e',t:'Boa noite, Ana! Sim, das 18h às 23h 🍔',h:m(40)},{de:'c',t:'Então quero 2 Cheddar Bacon e 1 refri lata. Entrega na Rua das Palmeiras, 120 – Centro',h:m(6)}]},
     {id:uid(),nome:'Rafa – Aniversário',tel:'(19) 99654-2201',nao:2,ped:0,msgs:[{de:'c',t:'Oi! Preciso de 10 Smash Duplo pra um aniversário sábado às 20h.',h:m(30)},{de:'c',t:'Pagamento no Pix. Entrega na Av. Brasil, 900',h:m(29)}]},
     {id:uid(),nome:'Roberto',tel:'(19) 99201-7788',nao:0,ped:0,msgs:[{de:'c',t:'Oi, dá pra reservar mesa pra 8 pessoas no sábado à noite?',h:m(95)},{de:'e',t:'Dá sim, Roberto! Mesa reservada às 20h.',h:m(90)}]},
     {id:uid(),nome:'Diego',tel:'(19) 98877-6655',nao:0,ped:1008,msgs:[{de:'c',t:'Já saiu meu pedido?',h:m(130)},{de:'e',t:'Saiu agora há pouco com o Marcos! 🚗',h:m(128)}]}
@@ -62,7 +62,7 @@ function seed(){
 
 let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.ped)S=seed();
-const MSG0={novo:'Olá, {nome}! Recebemos seu pedido #{num} ✅ Total: {total}. Já já começamos a preparar.',preparo:'{nome}, seu pedido #{num} já está na chapa 🔥',saiu:'Seu pedido #{num} saiu para entrega com {entregador} 🛵 Chega em breve!',entregue:'Pedido #{num} entregue! Obrigado pela preferência, {nome} 🙌 Forasteiros Hamburgueria',cancelado:'{nome}, seu pedido #{num} foi cancelado. Qualquer dúvida, é só chamar aqui.',pago:'Pagamento do pedido #{num} confirmado ({forma}: {total}). Obrigado!'};
+const MSG0={novo:'Olá, {nome}! Recebemos seu pedido #{num} ✅ Total: {total}. Já já começamos a preparar.',preparo:'{nome}, seu pedido #{num} já está na chapa 🔥',saiu:'Seu pedido #{num} saiu para entrega com {entregador} 🛵 Chega em breve!',entregue:'Pedido #{num} entregue! Obrigado pela preferência, {nome} 🙌 Brasa Burger Hamburgueria',cancelado:'{nome}, seu pedido #{num} foi cancelado. Qualquer dúvida, é só chamar aqui.',pago:'Pagamento do pedido #{num} confirmado ({forma}: {total}). Obrigado!'};
 S.cfg.msgs=Object.assign({},MSG0,S.cfg.msgs||{});if(S.cfg.auto==null)S.cfg.auto=true;S.wa.on=true;
 if(!S.iflog)S.iflog=[];
 if(!S.cfg.cidade)S.cfg.cidade='Campinas - SP';
@@ -124,7 +124,7 @@ V.whatsapp=()=>{
   if(!S.wa.on)return `<section class="hero"><div><h1>WhatsApp</h1><p>Conecte o número da hamburgueria para ver todas as conversas aqui.</p></div></section>
   <div class="card qrbox"><div class="qr">${qr()}</div><div><ol><li>Abra o WhatsApp no celular da hamburgueria</li><li>Toque em <b>Aparelhos conectados</b> → <b>Conectar um aparelho</b></li><li>Aponte a câmera para este QR code</li></ol><button class="pri" data-act="waConnect">Simular leitura do QR code</button><p class="mut">Demonstração: a conexão aqui é simulada. Na versão de produção, um servidor mantém a sessão do WhatsApp e puxa as conversas em tempo real.</p></div></div>`;
   const c=[...S.wa.conv].sort((a,b)=>last(b).h-last(a).h);const sel=S.wa.conv.find(x=>x.id==WS);
-  return `<section class="hero"><div><h1>WhatsApp</h1><p><span class="dot"></span>WhatsApp demo · (19) 99014-5626 · pronto para usar, sem QR code</p></div><div class="row"><button data-act="waSim">Simular mensagem recebida</button><button data-act="phOpen">Celular do cliente</button></div></section>
+  return `<section class="hero"><div><h1>WhatsApp</h1><p><span class="dot"></span>WhatsApp demo · (19) 5550-0000 · pronto para usar, sem QR code</p></div><div class="row"><button data-act="waSim">Simular mensagem recebida</button><button data-act="phOpen">Celular do cliente</button></div></section>
   <div class="wa ${sel?'sel':''}"><div class="wl"><div class="wsrch"><input placeholder="Pesquisar ou começar uma nova conversa" aria-label="Pesquisar conversas" data-ch="wq"></div>${c.map(x=>`<button class="wc ${x.id==WS?'on':''}" data-act="waSel" data-id="${x.id}">${wav(x)}<b>${esc(x.nome)}</b><span class="${x.nao?'un':''}">${hm(new Date(last(x).h))}</span><small>${last(x).de=='e'?'<i class="tk2">✓✓</i> ':''}${last(x).audio?'🎤 Áudio ('+fdur(last(x).audio.dur)+')':esc(last(x).t)}</small>${x.nao?`<em>${x.nao}</em>`:'<span></span>'}${x.ped?`<i class="pc">Pedido #${x.ped}</i>`:''}</button>`).join('')}</div>
   <div class="wchat">${sel?`<div class="wh"><button class="lnk back" data-act="waBack">←</button>${wav(sel)}<div><b>${esc(sel.nome)}</b><small>${esc(sel.tel)}</small></div><button data-act="phOpen" data-id="${sel.id}">Celular do cliente</button><button class="pri" data-act="waPed" data-id="${sel.id}">${sel.ped?'Outro pedido':'Gerar pedido'}</button></div>
   <div class="msgs" id="msgs">${sel.msgs.map((m,i)=>`<div class="m ${m.de}">${m.auto?'<small class="au">Automática</small>':''}${m.audio?abub(m,sel.id+'_'+i):`<p>${esc(m.t)}</p>`}<span>${hm(new Date(m.h))}${m.de=='e'?' <i class="tk2">✓✓</i>':''}</span></div>`).join('')}</div>
@@ -308,7 +308,7 @@ function closeAl(){$('#ifal').hidden=true;alarm(false)}
 function showAl(p){const el=$('#ifal');el.hidden=false;el.innerHTML=`<div class="ifbox" role="alertdialog" aria-label="Novo pedido iFood"><span class="ifh">iFood</span><h2>Novo pedido chegando!</h2><p class="tl" style="margin:0">#${p.num} · ${esc(p.cliente)}</p><p class="mut">${p.itens.map(i=>i.qtd+'× '+esc(i.nome)).join(' · ')}<br>${esc(p.end)}</p><b class="ift">${brl(tot(p))} · ${p.pago?'pago online':'cobrar na entrega'}</b>${ifPag(p)}<div class="acts"><button data-act="ifRec" data-id="${p.id}">Recusar</button><span></span><button class="pri ifbtn" data-act="ifAc" data-id="${p.id}">Aceitar pedido</button></div></div>`;alarm(true)}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function simIfood(){const its=S.card.filter(c=>c.cat!='Bebidas'),a=rnd(its),b=rnd(S.card.filter(c=>c.cat=='Bebidas'));
-  const p={id:uid(),num:++S.seq,data:Date.now(),origem:'ifood',tipo:'entrega',cliente:rnd(['Bruno Costa','Larissa Prado','Felipe Moura','Camila Torres','Diego Ramos','Júlia Freitas']),tel:'(19) 9'+(8000+Math.floor(Math.random()*1999))+'-'+(1000+Math.floor(Math.random()*8999)),end:rnd(['Rua das Palmeiras','Av. Brasil','Rua José Paulino','Rua Barão de Jaguara'])+', '+(100+Math.floor(Math.random()*800))+' – Campo Belo',itens:[{nome:a.nome,qtd:1+Math.floor(Math.random()*2),preco:a.preco},{nome:b.nome,qtd:1,preco:b.preco}],manual:0,taxa:0,ent:'',forma:'credito',pago:true,status:'novo',obs:'Pago online pelo iFood',aceito:false,ifid:Math.random().toString(36).slice(2,6).toUpperCase()};p.ifd=ifDemo(p);if(p.ifd.modo!='DELIVERY'){p.end='';p.tipo=p.ifd.modo=='TAKEOUT'?'retirada':'local'}if(!p.ifd.pagamentos[0].tipo.startsWith('ON'))p.pago=false;
+  const p={id:uid(),num:++S.seq,data:Date.now(),origem:'ifood',tipo:'entrega',cliente:rnd(['Bruno Costa','Larissa Prado','Felipe Moura','Camila Torres','Diego Ramos','Júlia Freitas']),tel:'(19) 9'+(8000+Math.floor(Math.random()*1999))+'-'+(1000+Math.floor(Math.random()*8999)),end:rnd(['Rua das Palmeiras','Av. Brasil','Rua José Paulino','Rua Barão de Jaguara'])+', '+(100+Math.floor(Math.random()*800))+' – Centro',itens:[{nome:a.nome,qtd:1+Math.floor(Math.random()*2),preco:a.preco},{nome:b.nome,qtd:1,preco:b.preco}],manual:0,taxa:0,ent:'',forma:'credito',pago:true,status:'novo',obs:'Pago online pelo iFood',aceito:false,ifid:Math.random().toString(36).slice(2,6).toUpperCase()};p.ifd=ifDemo(p);if(p.ifd.modo!='DELIVERY'){p.end='';p.tipo=p.ifd.modo=='TAKEOUT'?'retirada':'local'}if(!p.ifd.pagamentos[0].tipo.startsWith('ON'))p.pago=false;
   S.ped.push(p);save();render();showAl(p)}
 V.ifood=()=>{const ps=S.ped.filter(p=>p.origem=='ifood').sort((a,b)=>b.data-a.data);const pend=ps.filter(p=>!p.aceito&&p.status=='novo');const and=ps.filter(p=>p.aceito&&!['entregue','cancelado'].includes(p.status));
   return `<section class="hero ifp"><div><h1>iFood</h1><p><span class="dot" style="background:#ea1d2c"></span>Loja conectada ao iFood · sincronização automática (demonstração)</p></div><button class="pri ifbtn" data-act="ifSim">${ic('ifood')}Simular pedido iFood</button></section>
@@ -352,7 +352,7 @@ Object.assign(A,{
   ifDAlt:k=>{const [id,i]=k.split('|');const p=S.ped.find(x=>x.id==id);const a=p.ifd.disputa.alternativas[+i];ifResp(id,{tipo:'alternative',alternativa:a.id,corpo:{type:a.type,metadata:a.metadata||{}}})},
   ifPrint:id=>{const p=S.ped.find(x=>x.id==id),f=p.ifd||{};const w=window.open('','_blank','width=380,height=640');if(!w)return toast('Permita pop-ups para imprimir');
     const pg=(f.pagamentos||[]).map(g=>`${PGM[g.metodo]||g.metodo}${g.bandeira?' '+g.bandeira:''} · ${g.tipo=='ONLINE'?'PAGO NO APP':'COBRAR NA ENTREGA'} · ${brl(g.valor)}${g.trocoPara?`<br><b>TROCO PARA ${brl(g.trocoPara)} → LEVAR ${brl(ifTroco(g))}</b>`:''}`).join('<br>');
-    w.document.write(`<html><head><title>Pedido ${p.num}</title><style>body{font:14px monospace;margin:12px}h2,h3{margin:4px 0}hr{border:0;border-top:1px dashed #000}.big{font-size:18px;font-weight:bold}</style></head><body><h2>FORASTEIROS</h2><div>iFood ${esc(f.display||p.ifid)} · #${p.num}</div><div>${quando(p.data)}</div><div class="big">${MODO[f.modo]||'Entrega'}${f.agendado?' · AGENDADO '+quando(new Date(f.agendado).getTime()):''}</div><hr>
+    w.document.write(`<html><head><title>Pedido ${p.num}</title><style>body{font:14px monospace;margin:12px}h2,h3{margin:4px 0}hr{border:0;border-top:1px dashed #000}.big{font-size:18px;font-weight:bold}</style></head><body><h2>BRASA BURGER</h2><div>iFood ${esc(f.display||p.ifid)} · #${p.num}</div><div>${quando(p.data)}</div><div class="big">${MODO[f.modo]||'Entrega'}${f.agendado?' · AGENDADO '+quando(new Date(f.agendado).getTime()):''}</div><hr>
     <b>${esc(p.cliente)}</b><br>${esc(p.tel)}${p.end?'<br>'+esc(p.end):''}${f.referencia?'<br>Ref.: '+esc(f.referencia):''}${f.obsEntrega?`<br><span class="big">OBS. ENTREGA: ${esc(f.obsEntrega)}</span>`:''}${f.codRetirada?`<br><span class="big">CÓDIGO DE RETIRADA: ${esc(f.codRetirada)}</span>`:''}${f.doc?'<br>CPF/CNPJ na nota: '+esc(f.doc):''}<hr>
     ${p.itens.map(i=>`${i.qtd}x ${esc(i.nome)} ${brl(i.qtd*i.preco)}${i.obs?'<br>&nbsp;&nbsp;→ '+esc(i.obs):''}`).join('<br>')}<hr>
     ${p.taxa?'Taxa de entrega '+brl(p.taxa)+'<br>':''}${(f.cupons||[]).map(c=>`Cupom −${brl(c.valor)} (pago por ${(c.quem||[]).map(q=>QUEM[q.nome]||q.nome).join(' + ')})`).join('<br>')}<div class="big">TOTAL ${brl(tot(p))}</div>${pg}<hr></body></html>`);w.document.close();w.focus();w.print()},
@@ -389,7 +389,7 @@ const src=p=>p.anuncio||(p.origem=='ifood'?'ifood':'organico');
 S.card.forEach(c=>{if(c.custo==null)c.custo=Math.round(c.preco*(c.cat=='Bebidas'?.45:.38)*100)/100});
 S.ped.forEach(p=>{if(!p.anuncio)p.anuncio=p.origem=='ifood'?'ifood':p.origem=='casa'?rnd(['organico','indicacao']):rnd(['instagram','instagram','facebook','google','organico'])});
 if(!S.promos)S.promos=[{id:uid(),nome:'Terça do Smash',desc:'Smash Duplo por R$ 29 às terças',ativo:true},{id:uid(),nome:'Combo Casal + milkshake',desc:'Leve um milkshake grátis no Combo Casal',ativo:false}];
-if(!S.ag)S.ag=[{de:'a',t:'Olá! Sou o agente da Forasteiros no seu WhatsApp. Pode mandar texto ou áudio: "vendas de hoje", "quem não pagou", "lança 80 reais de pão", "muda o preço do Cheddar Bacon para 40"…',h:Date.now()}];
+if(!S.ag)S.ag=[{de:'a',t:'Olá! Sou o agente da Brasa Burger no seu WhatsApp. Pode mandar texto ou áudio: "vendas de hoje", "quem não pagou", "lança 80 reais de pão", "muda o preço do Cheddar Bacon para 40"…',h:Date.now()}];
 if(!S.resg)S.resg={};if(!S.cfg.premio)S.cfg.premio=500;
 save();
 const custoItem=i=>{const c=S.card.find(x=>x.nome==i.nome);return i.qtd*(c?c.custo:i.preco*.4)};
@@ -420,7 +420,7 @@ V.financeiro=()=>{const a=range(FP);const ps=S.ped.filter(p=>p.data>=a&&p.status
 
 V.marketing=()=>{const cl=clientes();const ina=cl.filter(c=>Date.now()-c.ult>3*864e5);const prem=S.cfg.premio;
  const act=S.promos.filter(x=>x.ativo);
- const msg0=`🍔 Hoje na Forasteiros!\n${act.map(x=>'🔥 '+x.nome+': '+x.desc).join('\n')||'🔥 Cheddar Bacon saindo quentinho'}\n\nPeça agora pelo WhatsApp (19) 99014-5626 🛵`;
+ const msg0=`🍔 Hoje na Brasa Burger!\n${act.map(x=>'🔥 '+x.nome+': '+x.desc).join('\n')||'🔥 Cheddar Bacon saindo quentinho'}\n\nPeça agora pelo WhatsApp (19) 5550-0000 🛵`;
  return `<section class="hero"><div><h1>Marketing</h1><p>${ic('marketing')}Promoções, fidelidade, follow-up e disparos pelo WhatsApp</p></div></section>
  <div class="kpis">${kpi('Clientes',cl.length,'com pedido no sistema','hot')}${kpi('Promoções ativas',act.length,'aparecem no disparo')}${kpi('Clientes sumidos',ina.length,'sem pedir há 3+ dias','warn','clock')}${kpi('Prontos p/ prêmio',cl.filter(c=>c.pts>=prem).length,prem+' pontos = burger grátis','','check','g')}</div>
  <div class="g2m">
@@ -443,7 +443,7 @@ function agReply(t){const x=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u
  return 'Posso: mostrar vendas de hoje, quem não pagou, pedidos em aberto, lucro do mês, lançar despesa ("lança 80 reais de pão"), mudar preço ("muda o preço do Smash Duplo para 38") e criar promoção ("ativa promoção Sexta do Monstro").'}
 const SUG=['Vendas de hoje','Quem não pagou?','Lança 80 reais de pão','Muda o preço do Cheddar Bacon para 40','Ativa promoção Sexta do Monstro','Lucro do mês'];
 V.agente=()=>`<section class="hero"><div><h1>Agente no WhatsApp</h1><p>${ic('agente')}Controle o sistema mandando texto ou áudio para o número da loja</p></div></section>
- <div class="agw"><div class="wh"><span class="av logo"></span><div><b>Agente Forasteiros</b><small>WhatsApp do dono · online</small></div></div>
+ <div class="agw"><div class="wh"><span class="av logo"></span><div><b>Agente Brasa Burger</b><small>WhatsApp do dono · online</small></div></div>
  <div class="msgs" id="msgs">${S.ag.map(m=>`<div class="m ${m.de=='u'?'e':''}">${m.voz?`<small class="au">🎤 Áudio · transcrito</small>`:''}<p style="white-space:pre-line">${esc(m.t)}</p><span>${hm(new Date(m.h))}</span></div>`).join('')}</div>
  <div class="chips">${SUG.map(t=>`<button data-act="agSug" data-id="${esc(t)}">${esc(t)}</button>`).join('')}</div>
  <form id="agf" class="wsend"><input name="t" placeholder="Digite ou toque no microfone…" autocomplete="off" aria-label="Mensagem para o agente"><button type="button" data-act="agVoz" aria-label="Enviar como áudio" title="Enviar como áudio">${ic('mic')}</button><button class="pri">Enviar</button></form></div>
@@ -455,20 +455,20 @@ Object.assign(A,{
  promoTog:id=>{const x=S.promos.find(y=>y.id==id);x.ativo=!x.ativo;save();render()},
  promoDel:id=>{S.promos=S.promos.filter(y=>y.id!=id);save();render()},
  disparo:()=>{const cl=clientes(),pb=$('#dpub').value,t=$('#dmsg').value;const l=pb=='ina'?cl.filter(c=>Date.now()-c.ult>3*864e5):pb=='fieis'?cl.filter(c=>c.n>1):cl;let c;l.forEach(x=>c=waSend(x.nome,x.tel,t));save();render();toast(`Disparo enviado para ${l.length} clientes`);if(c)phone(c.id,true)},
- fup:k=>{const c=clientes().find(x=>x.k==k);const w=waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Forasteiros 🍔 Hoje tem ${S.promos.find(x=>x.ativo)?.nome||'burger saindo na chapa'}. Bora pedir?`);save();render();toast('Follow-up enviado para '+c.nome);phone(w.id,true)},
- fupAll:()=>{const l=clientes().filter(c=>Date.now()-c.ult>3*864e5);l.forEach(c=>waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Forasteiros 🍔 Bora pedir hoje?`));save();render();toast(`Follow-up enviado para ${l.length} clientes`)},
- ptsMsg:k=>{const c=clientes().find(x=>x.k==k);const w=waSend(c.nome,c.tel,`${c.nome.split(' ')[0]}, você tem ${Math.max(c.pts,0)} pontos na Forasteiros! Com ${S.cfg.premio} pontos você ganha um burger 🍔`);save();toast('Saldo enviado');phone(w.id,true)},
- resg:k=>{const c=clientes().find(x=>x.k==k);S.resg[k]=(S.resg[k]||0)+S.cfg.premio;const w=waSend(c.nome,c.tel,`Parabéns, ${c.nome.split(' ')[0]}! 🎉 Você trocou ${S.cfg.premio} pontos por um burger grátis na Forasteiros.`);save();render();toast('Prêmio resgatado');phone(w.id,true)}
+ fup:k=>{const c=clientes().find(x=>x.k==k);const w=waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Brasa Burger 🍔 Hoje tem ${S.promos.find(x=>x.ativo)?.nome||'burger saindo na chapa'}. Bora pedir?`);save();render();toast('Follow-up enviado para '+c.nome);phone(w.id,true)},
+ fupAll:()=>{const l=clientes().filter(c=>Date.now()-c.ult>3*864e5);l.forEach(c=>waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Brasa Burger 🍔 Bora pedir hoje?`));save();render();toast(`Follow-up enviado para ${l.length} clientes`)},
+ ptsMsg:k=>{const c=clientes().find(x=>x.k==k);const w=waSend(c.nome,c.tel,`${c.nome.split(' ')[0]}, você tem ${Math.max(c.pts,0)} pontos na Brasa Burger! Com ${S.cfg.premio} pontos você ganha um burger 🍔`);save();toast('Saldo enviado');phone(w.id,true)},
+ resg:k=>{const c=clientes().find(x=>x.k==k);S.resg[k]=(S.resg[k]||0)+S.cfg.premio;const w=waSend(c.nome,c.tel,`Parabéns, ${c.nome.split(' ')[0]}! 🎉 Você trocou ${S.cfg.premio} pontos por um burger grátis na Brasa Burger.`);save();render();toast('Prêmio resgatado');phone(w.id,true)}
 });
 document.addEventListener('submit',e=>{const f=e.target;if(f.id=='agf'){e.preventDefault();agSend(f.elements.t.value,false)}if(f.id=='pmf'){e.preventDefault();S.promos.push({id:uid(),nome:f.elements.nome.value.trim(),desc:f.elements.desc.value.trim(),ativo:true});save();render();toast('Promoção criada')}});
 /* ===== assistente no WhatsApp do dono ===== */
 if(!S.cfg.dono)S.cfg.dono='(19) 98888-0000';if(!S.cfg.relh)S.cfg.relh='23:30';
-if(!S.wa.conv.some(c=>c.dono))S.wa.conv.unshift({id:uid(),dono:true,nome:'Dono · Assistente',tel:S.cfg.dono,nao:0,ped:0,msgs:[{de:'e',t:'Olá! Sou o assistente da Forasteiros. Este número está autorizado a controlar o sistema. Mande texto ou áudio e eu faço no sistema: pedidos, status, entregadores, cardápio, preços, despesas, pagamentos, promoções, loja do iFood e relatórios. Mande "ajuda" para ver os comandos. Todo dia às '+S.cfg.relh+' eu mando o relatório.',h:Date.now()}]});
+if(!S.wa.conv.some(c=>c.dono))S.wa.conv.unshift({id:uid(),dono:true,nome:'Dono · Assistente',tel:S.cfg.dono,nao:0,ped:0,msgs:[{de:'e',t:'Olá! Sou o assistente da Brasa Burger. Este número está autorizado a controlar o sistema. Mande texto ou áudio e eu faço no sistema: pedidos, status, entregadores, cardápio, preços, despesas, pagamentos, promoções, loja do iFood e relatórios. Mande "ajuda" para ver os comandos. Todo dia às '+S.cfg.relh+' eu mando o relatório.',h:Date.now()}]});
 save();
 const donoC=()=>S.wa.conv.find(c=>c.dono);
 function donoReply(){const c=donoC();const l=c.msgs[c.msgs.length-1];if(!l||l.de!='c')return;if(PH==c.id)$('#ph-st').textContent='digitando…';setTimeout(()=>{c.msgs.push({de:'e',t:agReply(l.t),h:Date.now()});save();if(PH==c.id&&!$('#phone').hidden)phone(c.id,true);render()},700)}
 document.addEventListener('submit',e=>{if(e.target.id=='phf'&&donoC()&&PH==donoC().id)setTimeout(donoReply,0)});
-function relatorio(){const c=donoC();c.msgs.push({de:'e',t:'📊 Relatório do dia · Forasteiros\n\n'+agReply('vendas de hoje')+'\n\n'+agReply('pedidos em aberto')+'\n\n'+agReply('quem não pagou')+'\n\n'+agReply('lucro do mês'),h:Date.now()});S.cfg.relDia=ymd(new Date());save();return c}
+function relatorio(){const c=donoC();c.msgs.push({de:'e',t:'📊 Relatório do dia · Brasa Burger\n\n'+agReply('vendas de hoje')+'\n\n'+agReply('pedidos em aberto')+'\n\n'+agReply('quem não pagou')+'\n\n'+agReply('lucro do mês'),h:Date.now()});S.cfg.relDia=ymd(new Date());save();return c}
 setInterval(()=>{const n=new Date();if(hm(n)==S.cfg.relh&&S.cfg.relDia!=ymd(n)){relatorio();toast('Relatório enviado ao WhatsApp do dono')}},20000);
 const wa0=V.whatsapp;
 V.whatsapp=()=>wa0()+`<div class="card" style="margin-top:18px"><div class="hero" style="margin-bottom:10px"><div><h3 style="margin:0">Assistente no WhatsApp do dono</h3><p class="mut">Pelo número pessoal autorizado, o dono recebe relatórios e manda pedidos ao sistema por texto ou áudio, direto na conversa do WhatsApp.</p></div><div class="row"><button data-act="phOpen" data-id="${donoC().id}">Abrir celular do dono</button><button class="pri" data-act="relDono">Enviar relatório agora</button></div></div>
@@ -516,7 +516,7 @@ const meTrk=()=>{const e=S.ent.find(x=>x.id==U.entId);if(!e)return '';return `<d
  <button class="${e.on?'':'okb'}" data-act="trkTog">${e.on?'Simular: desligar rastreamento':'Simular: ligar rastreamento'}</button></div>`};
 V.rota=()=>{const h=rota0();const i=h.indexOf('</div>',h.indexOf('class="kpis"'));const k=h.indexOf('<div class="card',h.indexOf('class="kpis"'));const at=rotaDe(U.entId);const cut=k>0?k:h.length;return h.slice(0,cut)+rotaCard(at)+meTrk()+h.slice(cut)};
 /* ===== rastreamento ===== */
-if(!S.cfg.trkUrl)S.cfg.trkUrl='https://forasteiros-rastreio.supabase.co/functions/v1/traccar';
+if(!S.cfg.trkUrl)S.cfg.trkUrl='https://demo-rastreio.supabase.co/functions/v1/traccar';
 S.ent.forEach((e,i)=>{if(!e.trk)e.trk='FOR-'+e.nome.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')+'-'+(1000+Math.floor(Math.random()*8999));if(e.on==null)e.on=i!=1});save();
 const PL=[300,150];
 function livePos(e,k){const ps=rotaDe(e.id).filter(p=>p.status=='saiu');if(!e.on||!ps.length)return [PL[0]+Math.cos(k*2.2+.6)*95,PL[1]+Math.sin(k*2.2+.6)*70];
@@ -529,7 +529,7 @@ function liveSvg(){const st=[];for(let x=0;x<=600;x+=46)st.push(`<path d="M${x} 
  ${S.ped.filter(p=>p.status=='saiu'&&p.end).map(p=>{const h=hh(p.end||p.cliente);const x=50+(h%997)/997*500,y=35+(Math.floor(h/997)%613)/613*210;return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#ef4444" stroke-width="2"/>`}).join('')}
  <circle cx="${PL[0]}" cy="${PL[1]}" r="15" fill="#f5a524"/><text x="${PL[0]}" y="${PL[1]+5}" text-anchor="middle" font-size="14">🍔</text>
  ${S.ent.map((e,k)=>{const [x,y,tg]=livePos(e,k);const c=e.on?C[k%4]:'#52525b';return `<g><circle cx="${x}" cy="${y}" r="16" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(e.nome[0])}</text><text x="${x}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="700" fill="${e.on?'#fff':'#71717a'}">${esc(e.nome)}${e.on?(tg?' → #'+tg.num:''):' (offline)'}</text></g>`}).join('')}</svg>`}
-const cfgMsg=e=>`Olá, ${e.nome}! Configure o rastreamento das entregas da Forasteiros:\n\n1) Instale o app *Traccar Client* (Play Store ou App Store)\n2) Em *Identificador do dispositivo*, cole: ${e.trk}\n3) Em *URL do servidor*, cole: ${S.cfg.trkUrl}\n4) Frequência: 30 segundos\n5) Ligue o *Serviço de rastreamento*\n\nO rastreamento só é usado durante o seu expediente. Obrigado!`;
+const cfgMsg=e=>`Olá, ${e.nome}! Configure o rastreamento das entregas da Brasa Burger:\n\n1) Instale o app *Traccar Client* (Play Store ou App Store)\n2) Em *Identificador do dispositivo*, cole: ${e.trk}\n3) Em *URL do servidor*, cole: ${S.cfg.trkUrl}\n4) Frequência: 30 segundos\n5) Ligue o *Serviço de rastreamento*\n\nO rastreamento só é usado durante o seu expediente. Obrigado!`;
 const trkCard=()=>`<div class="card"><form id="trkf" class="row" style="margin-bottom:14px"><input name="n" inputmode="numeric" placeholder="Nº do pedido para acompanhar (ex.: 1052)" style="flex:1" aria-label="Número do pedido"><button class="pri">Acompanhar pedido</button></form><div class="ch"><h3>Entregadores ao vivo</h3><span class="mut"><span class="dot"></span>${S.ent.filter(e=>e.on).length} rastreando · atualiza sozinho</span></div>
  <div class="mapa" id="livemap">${liveSvg()}</div>
  <div class="mini">${S.ent.map(e=>`<div class="mi trk"><b style="color:${e.on?'var(--ok)':'var(--mut)'}">${e.on?'● Online':'○ Offline'}</b><span>${esc(e.nome)} · ${(()=>{const [,,tg,i,n]=livePos(e,0);return tg&&e.on?`indo para <a href="#pedido-${tg.num}">#${tg.num} · ${esc(tg.cliente)}</a> (parada ${i+1} de ${n})`:rotaDe(e.id).filter(p=>p.status=='saiu').length+' em rota'})()}<br><span class="mut">Código: <code>${esc(e.trk)}</code>${e.on?' · atualizado agora':' · app de rastreamento desligado'}</span></span><button data-act="trkCopy" data-id="${e.id}">Copiar config</button><a class="btn wbtn pri" href="https://wa.me/55${(e.tel||'').replace(/\D/g,'')}?text=${encodeURIComponent(cfgMsg(e))}" target="_blank" rel="noopener">${ic('whatsapp')}Enviar pelo WhatsApp</a></div>`).join('')}</div>
@@ -552,13 +552,13 @@ function trackPage(num){const p=S.ped.find(x=>x.num==num);TP=p||null;
  const ST=[['novo','Pedido recebido'],['preparo','Em preparo'],['saiu','Saiu para entrega'],['entregue','Entregue']];const cur=ST.findIndex(x=>x[0]==p.status);
  const H=p.hist||{};const tm=(k,i)=>H[k]?hm(new Date(H[k])):(i==0?hm(new Date(p.data)):(i<=cur?'✓':''));
  const fim=p.status=='entregue',can=p.status=='cancelado';
- return `<div class="tk"><div class="logow tkl" role="img" aria-label="Forasteiros"></div>
+ return `<div class="tk"><div class="logow tkl" role="img" aria-label="Brasa Burger"></div>
  <div class="card"><span class="mut">Pedido #${p.num} · ${esc(p.cliente.split(' ')[0])}</span><h2 style="margin:6px 0 4px">${can?'Pedido cancelado':fim?'Pedido entregue! 🍔':p.status=='saiu'?(pos>0?`A caminho · você é a ${pos+1}ª entrega`:'A caminho · você é a próxima entrega!'):p.status=='preparo'?'Seu pedido está na chapa 🔥':'Recebemos seu pedido'}</h2>
  <p class="mut" style="margin:0">${p.status=='saiu'&&e?`${esc(e.nome)} está levando seu pedido${pos>=0?' · previsão de '+(8+pos*7)+' a '+(15+pos*8)+' min':''}`:esc(p.end||'Retirada no balcão')}</p></div>
  ${!fim&&!can?`<div class="mapa" id="trkmap">${trackSvg(p)}</div>`:''}
  <div class="card"><div class="tl2">${ST.map(([k,n],i)=>`<div class="${i<=cur&&!can?'on':''}"><i></i><b>${n}</b><span>${tm(k,i)}</span></div>`).join('')}</div></div>
  <div class="card"><h3>Seu pedido</h3><p class="mut" style="margin:0 0 10px">${p.itens.map(i=>i.qtd+'× '+esc(i.nome)).join('<br>')}</p><b>${brl(tot(p))} · ${p.pago?'pago':'pagar na entrega ('+FORMAS[p.forma]+')'}</b></div>
- <a class="btn wbtn pri" style="width:100%" href="https://wa.me/5519990145626" target="_blank" rel="noopener">${ic('whatsapp')}Falar com a Forasteiros</a>
+ <a class="btn wbtn pri" style="width:100%" href="https://wa.me/5519955500000" target="_blank" rel="noopener">${ic('whatsapp')}Falar com a Brasa Burger</a>
  ${U?`<button style="width:100%;margin-top:10px" data-act="tkBack">← Voltar ao sistema</button>`:''}
  <p class="mut" style="text-align:center">Atualiza sozinho · demonstração</p></div>`}
 setInterval(()=>{if(TP&&$('#tkv')&&!$('#tkv').hidden){const n=TP.num;$('#tkv').innerHTML=trackPage(n)}},5000);
@@ -629,7 +629,7 @@ function agRun(t){const x=nrm(t).trim();const P=S.agPend;
  if(P&&/^(sim|s|confirmo|pode|ok|isso)\b/.test(x)){S.agPend=null;
   if(P.a=='cancel'){const p=S.ped.find(q=>q.id==P.id);p.status='cancelado';notify(p,'cancelado');return `✅ Pedido #${p.num} cancelado. O cliente foi avisado.`}
   if(P.a=='payEnt'){const e=S.ent.find(q=>q.id==P.id);S.lanc.push({id:uid(),data:Date.now(),tipo:'saida',desc:'Pagamento entregador – '+e.nome,cat:'Entregadores',valor:P.v,entId:e.id});return `✅ Pagamento de ${brl(P.v)} para ${e.nome} lançado no financeiro.`}
-  if(P.a=='disparo'){const cl=clientes();const act=S.promos.filter(q=>q.ativo);const msg=`🍔 Hoje na Forasteiros!\n${act.map(q=>'🔥 '+q.nome+': '+q.desc).join('\n')||'🔥 Cheddar Bacon saindo quentinho'}\n\nPeça pelo WhatsApp (19) 99014-5626 🛵`;cl.forEach(c=>waSend(c.nome,c.tel,msg));return `✅ Disparo enviado para ${cl.length} clientes.`}}
+  if(P.a=='disparo'){const cl=clientes();const act=S.promos.filter(q=>q.ativo);const msg=`🍔 Hoje na Brasa Burger!\n${act.map(q=>'🔥 '+q.nome+': '+q.desc).join('\n')||'🔥 Cheddar Bacon saindo quentinho'}\n\nPeça pelo WhatsApp (19) 5550-0000 🛵`;cl.forEach(c=>waSend(c.nome,c.tel,msg));return `✅ Disparo enviado para ${cl.length} clientes.`}}
  if(P&&/^(nao|n|cancela|deixa)\b/.test(x)){S.agPend=null;return 'Ok, não fiz nada.'}
  const p=fPed(x),e=fEnt(x);
  if(/cancel/.test(x)&&p){S.agPend={a:'cancel',id:p.id};return `⚠️ Cancelar o pedido #${p.num} de ${p.cliente} (${brl(tot(p))})? Responda SIM para confirmar.`}
@@ -649,7 +649,7 @@ function agRun(t){const x=nrm(t).trim();const P=S.agPend;
  if(/fecha/.test(x)&&/loja|ifood/.test(x)){S.cfg.lojaAberta=false;return '🔴 Loja fechada no iFood. Diga "abre a loja" para voltar.'}
  if(/abre|abrir/.test(x)&&/loja|ifood/.test(x)){S.cfg.lojaAberta=true;return '🟢 Loja aberta no iFood.'}
  if(/dispar|opcoes do dia|manda.*promo/.test(x)){S.agPend={a:'disparo'};return `⚠️ Enviar as opções do dia para ${clientes().length} clientes? Responda SIM.`}
- if(/follow|sumid/.test(x)){const l=clientes().filter(c=>Date.now()-c.ult>3*864e5);l.forEach(c=>waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Forasteiros 🍔 Bora pedir hoje?`));return `✅ Follow-up enviado para ${l.length} clientes que sumiram.`}
+ if(/follow|sumid/.test(x)){const l=clientes().filter(c=>Date.now()-c.ult>3*864e5);l.forEach(c=>waSend(c.nome,c.tel,`Oi, ${c.nome.split(' ')[0]}! Sentimos sua falta na Brasa Burger 🍔 Bora pedir hoje?`));return `✅ Follow-up enviado para ${l.length} clientes que sumiram.`}
  if(/semana|ontem|7 dias/.test(x)){const a=/ontem/.test(x)?range('hoje')-864e5:range('7d'),b=/ontem/.test(x)?range('hoje'):Infinity;const l=S.ped.filter(q=>q.data>=a&&q.data<b&&q.status!='cancelado');return `📊 ${/ontem/.test(x)?'Ontem':'Últimos 7 dias'}: ${l.length} pedidos, ${brl(sum(l.map(tot)))}, ticket médio ${brl(l.length?sum(l.map(tot))/l.length:0)}.\n`+['whatsapp','casa','ifood'].map(k=>{const q=l.filter(z=>z.origem==k);return `• ${ORIG[k]}: ${q.length} · ${brl(sum(q.map(tot)))}`}).join('\n')}
  if(/caixa|saldo/.test(x)){const a=range('hoje');const ent=sum(S.ped.filter(q=>q.data>=a&&q.pago&&q.status!='cancelado').map(tot)),sai=sum(S.lanc.filter(l=>l.data>=a&&l.tipo=='saida').map(l=>l.valor));return `💵 Caixa de hoje: entradas ${brl(ent)}, saídas ${brl(sai)}, saldo ${brl(ent-sai)}.`}
  if(/ajuda|comandos|o que voce faz/.test(x))return 'Posso fazer tudo pelo WhatsApp:\n• "novo pedido 2 Smash Duplo para João, entrega na Rua X, 50"\n• "pedido 1052 saiu" / "1052 entregue" / "1052 pago"\n• "manda o 1054 pro Marcos"\n• "cancela o 1055" (peço confirmação)\n• "acabou o bacon" / "voltou o bacon"\n• "muda o preço do Smash Duplo para 38"\n• "lança 80 reais de pão"\n• "paga o Rafael" (peço confirmação)\n• "fecha a loja" / "abre a loja"\n• "ativa promoção X" / "pausa a promoção"\n• "dispara as opções do dia" / "manda follow-up"\n• "vendas de hoje", "como foi a semana", "caixa", "quem não pagou", "lucro do mês"';
