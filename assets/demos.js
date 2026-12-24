@@ -1,6 +1,6 @@
 (function(){
-var box=document.getElementById('demos');if(!box)return;
-var body=box.querySelector('.dbody'),url=box.querySelector('.durl'),tabs=box.querySelectorAll('.dtabs button'),note=box.querySelector('.dnote');
+var boxes=document.querySelectorAll('.demo-one');if(!boxes.length)return;
+var box,body,url;function use(b){box=b;body=b.querySelector('.dbody');url=b.querySelector('.durl');}
 var timers=[];function limpa(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[];}
 function T(f,ms){var t=setTimeout(f,ms);timers.push(t);return t;}
 function I(f,ms){var t=setInterval(f,ms);timers.push(t);return t;}
@@ -15,10 +15,10 @@ function app(tema,logo,lc,nome,menu,render){
 }
 
 function frame(u,link){limpa();body.innerHTML='<iframe class="dframe dfade" src="'+u+'" title="Demonstração" loading="lazy"></iframe><a class="dfull" href="'+u+'" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>';url.textContent=link;}
-var ROOT=box.dataset.root||'';
-function crm(){frame(ROOT+'demo/crm/','crm.criararaujo.com.br');}
-function burg(){frame(ROOT+'demo/hamburgueria/#auto','sistema.hamburgueria.app');}
-function imob(){frame(ROOT+'demo/imobiliaria/','sistema.imobiliaria.app');}
+
+function crm(){frame((box.dataset.root||'')+'demo/crm/','crm.criararaujo.com.br');}
+function burg(){frame((box.dataset.root||'')+'demo/hamburgueria/#auto','sistema.hamburgueria.app');}
+function imob(){frame((box.dataset.root||'')+'demo/imobiliaria/','sistema.imobiliaria.app');}
 /* ============ Cardápio digital ============ */
 var MENU={'Hambúrgueres':[['🍔','Clássico','Pão brioche, blend 150g, cheddar, cebola caramelizada e maionese da casa',28],['🍔','Bacon Lovers','Blend 150g, queijo prato, bacon e barbecue defumado',34],['🔥','Duplo Smash','Dois blends, cheddar duplo, bacon e molho especial',38],['🧅','Onion Crispy','Gergelim preto, cheddar, onion rings e cebola crispy',39],['🥓','Supremo','Cheddar, queijo coalho, bacon crocante e maionese defumada',44],['🍳','Egg Burger','Queijo prato, alface, cebola roxa, tomate e ovo na chapa',39]],'Porções':[['🍟','Batata rústica','Com alecrim e páprica defumada',22],['🧅','Onion rings','Anéis de cebola empanados, 10 unidades',24]],'Bebidas':[['🥤','Refrigerante lata','350 ml',7],['🥛','Milk-shake','Chocolate, morango ou ninho, 400 ml',19]],'Combos':[['⭐','Combo Clássico','Clássico + batata + refri',49],['⭐','Combo Duplo','Duplo Smash + onion rings + refri',62]]};
 var ADIC=[['Bacon extra',6],['Cheddar extra',5],['Hambúrguer extra',12],['Ovo',3]];
@@ -53,9 +53,8 @@ function cardapio(){url.textContent='cardapio.hamburgueria.app';
   lista(MENU['Hambúrgueres']);
 }
 
-var APPS={crm:[crm,'É o CRM real em modo demonstração: Hoje, painel, clientes, contratos, pagamentos e recibos, funil, agenda, relatórios e configurações.'],burg:[burg,'É o sistema real em modo demonstração: painel, pedidos, WhatsApp, entregas, financeiro, cardápio, iFood e marketing.'],card:[cardapio,'Personalize lanches, monte a sacola, escolha entrega e pagamento e veja a mensagem que chega no WhatsApp.'],imob:[imob,'Sistema completo: painel, imóveis, funil, WhatsApp com agente, agenda, simulador, contratos, boletos e Pix, aluguéis e área do cliente.']};
-function abre(k){limpa();tabs.forEach(function(t){t.classList.toggle('on',t.dataset.app===k);});APPS[k][0]();note.textContent='Demonstração com dados fictícios · '+APPS[k][1];}
-tabs.forEach(function(t){t.addEventListener('click',function(){abre(t.dataset.app);});});
-document.querySelectorAll('[data-demo]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();abre(a.dataset.demo);box.scrollIntoView({behavior:'smooth',block:'start'});});});
-abre(location.hash.replace('#demo-','')in APPS?location.hash.replace('#demo-',''):'crm');
+var APPS={crm:crm,burg:burg,card:cardapio,imob:imob};
+function abre(b,k){use(b);if(k!=='card')limpa();b.querySelectorAll('.dsub button').forEach(function(t){t.classList.toggle('on',t.dataset.app===k);});APPS[k]();}
+var ord=[].slice.call(boxes).sort(function(a,b){return (a.dataset.app==='card')-(b.dataset.app==='card');});
+ord.forEach(function(b){abre(b,b.dataset.app);b.querySelectorAll('.dsub button').forEach(function(t){t.addEventListener('click',function(){abre(b,t.dataset.app);});});});
 })();
