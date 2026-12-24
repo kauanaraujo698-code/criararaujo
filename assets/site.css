@@ -236,7 +236,7 @@ h1,h2,h3,h4{font-family:var(--fd);font-weight:700;line-height:1.05;margin:0;lett
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat>div{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
 .feat svg{width:26px;height:26px;color:var(--ac)}
-.feat h4{font-size:18px;margin:22px 0 8px}
+.feat h3{font-size:18px;margin:22px 0 8px}
 .feat p{color:var(--mu);margin:0;font-size:15px}
 @media(max-width:900px){.feat{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -247,7 +247,7 @@ h1,h2,h3,h4{font-family:var(--fd);font-weight:700;line-height:1.05;margin:0;lett
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
 .steps>div{position:relative;padding:30px 26px 34px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,var(--card),transparent)}
 .steps>div::before{counter-increment:s;content:"0" counter(s);font:800 54px/1 var(--fd);color:transparent;-webkit-text-stroke:1px rgba(255,223,90,.6);display:block;margin-bottom:30px}
-.steps h4{font-size:19px;margin-bottom:10px}
+.steps h3{font-size:19px;margin-bottom:10px}
 .steps p{color:var(--mu);margin:0;font-size:15px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}

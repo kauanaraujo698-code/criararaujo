@@ -205,7 +205,7 @@
 /* um demo por projeto */
 .case2{margin-bottom:clamp(60px,8vw,110px);scroll-margin-top:150px}
 .ct2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:24px}
-.ct2 h3{font-size:clamp(26px,3vw,40px);margin-top:14px}
+.ct2 h2{font-size:clamp(26px,3vw,40px);margin-top:14px}
 .ct2 p{color:var(--mu);margin:0}
 .ct2 .chips{margin-top:14px}
 @media(max-width:800px){.ct2{grid-template-columns:1fr;gap:12px}}
