@@ -404,7 +404,8 @@ html.entrando .shut i{transform:none;transition:none}
 .screen .sh.t{top:0;transform:translateY(-101%)}.screen .sh.b{bottom:0;transform:translateY(101%)}
 .screen.snap .sh.t{animation:snapT .7s cubic-bezier(.77,0,.18,1)}
 .screen.snap .sh.b{animation:snapB .7s cubic-bezier(.77,0,.18,1)}
-.screen.snap::after{content:"";position:absolute;inset:0;background:#fff;z-index:7;animation:snapF .7s}
+.screen::after{content:"";position:absolute;inset:0;background:#fff;z-index:7;opacity:0;pointer-events:none}
+.screen.snap::after{animation:snapF .7s forwards}
 @keyframes snapT{0%{transform:translateY(-101%)}40%,55%{transform:none}100%{transform:translateY(-101%)}}
 @keyframes snapB{0%{transform:translateY(101%)}40%,55%{transform:none}100%{transform:translateY(101%)}}
 @keyframes snapF{0%,50%{opacity:0}58%{opacity:.85}100%{opacity:0}}
@@ -437,3 +438,7 @@ html.entrando .shut i{transform:none;transition:none}
 .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease)}
 
 html.entrando body{opacity:0}
+
+html{color-scheme:dark}
+.fld select option{background:#161618;color:#f3f0e8}
+.hero,.sec,.cta-f{overflow-x:clip}
