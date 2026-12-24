@@ -1,10 +1,8 @@
-# Criar Araújo — Landing Page
+# Criar Araújo — site
 
-Landing page da Criar Araújo (Kauan Araújo): produção audiovisual, tráfego pago, social media e identidade visual. Campinas-SP.
+Site multipágina da Criar Araújo (criararaujo.com.br), publicado pelo GitHub Pages.
 
-- `index.html` — a página
-- `assets/` — logo, foto e vídeos
-
-O formulário abre o WhatsApp (19) 99339-2003 com a mensagem pronta.
-
-Para publicar no GitHub Pages: Settings › Pages › Branch `main` / pasta `/ (root)`.
+- `index.html`, `servicos/`, `portfolio/`, `sobre/`, `contato/` — páginas
+- `assets/site.css` e `assets/site.js` — visual e animações de todas as páginas
+- `assets/img/` — fotos; `assets/loops/` — trechos curtos dos vídeos usados na capa
+- O formulário de contato abre o WhatsApp (19) 99339-2003 com a mensagem pronta.
