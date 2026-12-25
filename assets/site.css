@@ -485,3 +485,18 @@ html{color-scheme:dark}
 .ck[hidden]{display:none}.ck p{margin:0;font-size:14px;color:var(--mu);line-height:1.5}.ck p a{color:var(--tx);text-decoration:underline}
 .ck div{display:flex;gap:8px;justify-content:flex-end}
 @media(max-width:560px){.ck{left:10px;right:86px;bottom:10px;max-width:none}}
+
+/* vídeo em tela cheia no celular, estilo Reels (deslize para cima/baixo) */
+.lb .box.sobe{transform:translateY(-6%);opacity:0;transition:.18s}.lb .box.desce{transform:translateY(6%);opacity:0;transition:.18s}
+.lb .cap small{display:block;color:var(--ac);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.lb .dica{display:none}
+@media(max-width:700px){
+  .lb{background:#000;backdrop-filter:none}
+  .lb .box{width:100vw;height:100dvh;max-width:none;max-height:none;display:flex;align-items:center;justify-content:center}
+  .lb video,.lb img{width:100vw;height:100dvh;max-width:none;max-height:none;object-fit:contain;border-radius:0}
+  .lb .cap{top:max(18px,env(safe-area-inset-top));bottom:auto;left:16px;right:84px;text-align:left;color:#fff;font:600 15px var(--fb);text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
+  .lb .x{top:max(14px,env(safe-area-inset-top));right:14px;background:rgba(0,0,0,.45)}
+  .lb .dica{display:block;position:fixed;left:0;right:0;bottom:max(84px,calc(env(safe-area-inset-bottom) + 70px));text-align:center;color:rgba(255,255,255,.7);font-size:12px;pointer-events:none;animation:dica 3s 1 forwards}
+}
+@keyframes dica{0%,70%{opacity:1}100%{opacity:0}}
+.lb{z-index:170}.lb .x{color:#fff;z-index:2;display:grid;place-items:center}
