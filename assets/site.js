@@ -136,11 +136,26 @@
   var cp=d.createElement('div');cp.className='chat-p';cp.hidden=true;cp.setAttribute('role','dialog');cp.setAttribute('aria-label','Assistente da Criar Araújo');
   cp.innerHTML='<div class="chat-h"><b>Assistente Criar Araújo</b><button aria-label="Fechar">×</button></div><div class="chat-m" aria-live="polite"><div class="cm a">Oi! Posso tirar dúvidas sobre vídeos, anúncios, social media e sites. O que você precisa?</div></div><form class="chat-f"><input placeholder="Digite sua dúvida…" maxlength="600" aria-label="Sua mensagem"><button aria-label="Enviar">➤</button></form><div class="chat-a"><a href="https://wa.me/5519993392003" target="_blank" rel="noopener" data-local="assistente">Falar no WhatsApp</a><a href="#" data-agendar>Marcar conversa</a></div>';
   d.body.appendChild(cb);d.body.appendChild(cp);
-  var ms=[],lista=cp.querySelector('.chat-m'),ff=cp.querySelector('form'),inp=ff.querySelector('input');
+  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),ms=[],lista=cp.querySelector('.chat-m'),ff=cp.querySelector('form'),inp=ff.querySelector('input');
   cb.onclick=function(){cp.hidden=!cp.hidden;if(!cp.hidden){inp.focus();tr('abrir_assistente');}};
   cp.querySelector('.chat-h button').onclick=function(){cp.hidden=true;};
   function add(t,q){var el=d.createElement('div');el.className='cm '+q;el.textContent=t;lista.appendChild(el);lista.scrollTop=lista.scrollHeight;return el;}
   ff.onsubmit=function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';add(t,'u');ms.push({role:'user',content:t});var w=add('…','a w');
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:'chat',msgs:ms})}).then(function(r){return r.json();}).then(function(j){var x=j.text||'Chame no WhatsApp (19) 99339-2003.';w.className='cm a';w.textContent=x;ms.push({role:'assistant',content:x});lista.scrollTop=lista.scrollHeight;})
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:'chat',msgs:ms,sid:sid,pg:location.pathname})}).then(function(r){return r.json();}).then(function(j){var x=j.text||'Chame no WhatsApp (19) 99339-2003.';w.className='cm a';w.textContent=x;ms.push({role:'assistant',content:x});lista.scrollTop=lista.scrollHeight;})
     .catch(function(){w.className='cm a';w.textContent='Sem conexão agora. Chame no WhatsApp (19) 99339-2003.';});};
+})();
+// ---------- aviso de cookies (LGPD) ----------
+(function(){
+  var d=document,k='ca_cookies',v='';try{v=localStorage.getItem(k)||''}catch(e){}
+  function aplica(sim){var g=sim?'granted':'denied';try{localStorage.setItem(k,sim?'sim':'nao')}catch(e){}
+    if(window.gtag)gtag('consent','update',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g});
+    if(window.fbq)fbq('consent',sim?'grant':'revoke');}
+  function mostra(){var b=d.querySelector('.ck');if(b){b.hidden=false;return;}
+    b=d.createElement('div');b.className='ck';b.setAttribute('role','dialog');b.setAttribute('aria-label','Aviso de cookies');
+    var r=(d.querySelector('link[href*="assets/site.css"]')||{}).getAttribute?d.querySelector('link[href*="assets/site.css"]').getAttribute('href').split('assets/')[0]:'/';
+    b.innerHTML='<p>Usamos cookies para medir o uso do site e o resultado dos anúncios. Veja a <a href="'+r+'politica-de-privacidade/">política de privacidade</a>.</p><div><button class="btn sm ghost" data-ck="nao">Recusar</button><button class="btn sm" data-ck="sim">Aceitar</button></div>';
+    d.body.appendChild(b);b.addEventListener('click',function(e){var x=e.target.closest('[data-ck]');if(!x)return;aplica(x.dataset.ck==='sim');b.hidden=true;});}
+  if(window.fbq&&v!=='sim')fbq('consent','revoke');
+  if(!v)setTimeout(mostra,1200);
+  d.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();mostra();}});
 })();
