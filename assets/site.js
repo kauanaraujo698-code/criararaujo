@@ -83,7 +83,8 @@
   var tcs=d.querySelectorAll('[data-tc]');if(tcs.length){var t0=Date.now();setInterval(function(){var s=(Date.now()-t0)/1000,f=Math.floor(s*24%24);
     var txt='00:'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(Math.floor(s)%60).padStart(2,'0')+':'+String(f).padStart(2,'0');tcs.forEach(function(e){e.textContent=txt;});},42);}
   // vídeos do hero só tocam quando visíveis
-  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){});}else v.pause&&v.pause();});});
+  var mob=matchMedia('(max-width:700px)').matches;
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src){v.src=(mob&&v.dataset.srcm)||v.dataset.src;}v.play&&v.play().catch(function(){});}else v.pause&&v.pause();});},{rootMargin:'200px 0px'});
   d.querySelectorAll('video[autoplay]').forEach(function(v){vo.observe(v);});
   // formulário → WhatsApp
   var fm=d.getElementById('form-contato');

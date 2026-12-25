@@ -442,3 +442,10 @@ html.entrando body{opacity:0}
 html{color-scheme:dark}
 .fld select option{background:#161618;color:#f3f0e8}
 .hero,.sec,.cta-f{overflow-x:clip}
+
+/* página do anúncio */
+.hdr.lp .in{justify-content:space-between}.hdr.lp .cta{display:inline-flex!important}
+.feat.f4{grid-template-columns:repeat(4,1fr)}@media(max-width:1000px){.feat.f4{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.feat.f4{grid-template-columns:1fr}}
+.works.w3{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.works.w3{grid-template-columns:repeat(2,1fr)}}
+.phero.lpx .lead{max-width:56ch}
+.ftr .bt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
