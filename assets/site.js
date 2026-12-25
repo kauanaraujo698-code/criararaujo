@@ -61,17 +61,20 @@
   addEventListener('keydown',function(e){if(e.key==='Escape')fecha();});
   var atualW=null;
   function poe(w){var cap=w.querySelector('.meta b'),cli=w.querySelector('.meta small'),c=cap?'<div class="cap">'+(cli?'<small>'+cli.textContent+'</small>':'')+cap.textContent+'</div>':'';
-    if(w.dataset.video)box.innerHTML='<video src="'+w.dataset.video+'" controls autoplay playsinline></video>'+c;
+    if(w.dataset.embed)box.innerHTML='<iframe src="'+w.dataset.embed+'" allow="autoplay; fullscreen" allowfullscreen style="width:min(92vw,calc(86vh*9/16));aspect-ratio:9/16;max-height:86vh;border:0;border-radius:14px;background:#000"></iframe>'+c;
+    else if(w.dataset.video)box.innerHTML='<video src="'+w.dataset.video+'" controls autoplay playsinline></video>'+c;
     else if(w.dataset.img)box.innerHTML='<img src="'+w.dataset.img+'" alt="">'+c;else return false;
     atualW=w;return true;}
-  function vizinho(dir){var L=[].slice.call(d.querySelectorAll('.work')).filter(function(x){return x.offsetParent!==null&&(x.dataset.video||x.dataset.img);});var i=L.indexOf(atualW);return L[(i+dir+L.length)%L.length];}
+  function vizinho(dir){var L=[].slice.call(d.querySelectorAll('.work')).filter(function(x){return x.offsetParent!==null&&(x.dataset.video||x.dataset.img||x.dataset.embed);});var i=L.indexOf(atualW);return L[(i+dir+L.length)%L.length];}
   function troca(dir){if(!lb.classList.contains('on')||!atualW)return;var n=vizinho(dir);if(!n||n===atualW)return;box.classList.add(dir>0?'sobe':'desce');setTimeout(function(){poe(n);box.classList.remove('sobe','desce');},180);}
   addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight')troca(1);if(e.key==='ArrowUp'||e.key==='ArrowLeft')troca(-1);});
   var ty=null,tx=null;lb.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
   lb.addEventListener('touchend',function(e){if(ty===null)return;var dy=e.changedTouches[0].clientY-ty,dx=e.changedTouches[0].clientX-tx;ty=null;if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.3)troca(dy<0?1:-1);},{passive:true});
-  d.querySelectorAll('.work').forEach(function(w){w.addEventListener('click',function(){
+  function abreW(w){
     var cap=w.querySelector('.meta b');if(!poe(w))return;var dc=lb.querySelector('.dica');if(dc){dc.style.animation='none';void dc.offsetHeight;dc.style.animation='';}
-    sh.classList.add('fechado');setTimeout(function(){lb.classList.add('on');sh.classList.add('flash');sh.classList.remove('fechado');setTimeout(function(){sh.classList.remove('flash');},600);},480);if(window.caTrack)caTrack('ver_trabalho',{item:cap?cap.textContent:''});});});
+    sh.classList.add('fechado');setTimeout(function(){lb.classList.add('on');sh.classList.add('flash');sh.classList.remove('fechado');setTimeout(function(){sh.classList.remove('flash');},600);},480);if(window.caTrack)caTrack('ver_trabalho',{item:cap?cap.textContent:''});}
+  window.caAbreW=abreW;
+  d.querySelectorAll('.work').forEach(function(w){w.addEventListener('click',function(){abreW(w);});});
   // filtro do portfólio
   d.querySelectorAll('[data-filtro]').forEach(function(bt){bt.addEventListener(bt.tagName==='INPUT'?'change':'click',function(e){if(bt.tagName!=='INPUT')e.preventDefault();var f=bt.dataset.filtro;
     d.querySelectorAll('[data-cat]').forEach(function(w){var ok=f==='todos'||w.dataset.cat===f;w.style.display=ok?'':'none';});});});
@@ -171,3 +174,25 @@
 (function(){try{if(sessionStorage.getItem('ca_v'))return;sessionStorage.setItem('ca_v','1');
   var b=JSON.stringify({r:'visita',ref:document.referrer||'',q:location.search||'',pg:location.pathname});
   fetch('https://aacqnlqoodsqnoitoesn.supabase.co/functions/v1/site',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});}catch(e){}})();
+
+// ---------- vitrine: trabalhos publicados e depoimentos aprovados pelo CRM ----------
+(function(){var d=document,secs=d.querySelectorAll('[data-vitrine]');if(!secs.length)return;
+  var esc=function(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var CAT={imobiliario:'Imobiliário',saude:'Saúde',gastronomia:'Gastronomia',sites:'Sites e sistemas',outros:'Trabalho'};
+  function midia(u){var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{10,})/);if(m)return{embed:'https://drive.google.com/file/d/'+m[1]+'/preview',thumb:'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w640'};
+    m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);if(m)return{embed:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'};
+    if(/\.(mp4|mov|webm|m4v)(\?|#|$)/i.test(u))return{video:u};if(/\.(jpe?g|png|webp)(\?|#|$)/i.test(u))return{img:u,thumb:u};return null;}
+  fetch('https://aacqnlqoodsqnoitoesn.supabase.co/functions/v1/site?r=vitrine').then(function(r){return r.json();}).then(function(j){
+    secs.forEach(function(el){var sec=el.closest('[data-vitrine-sec]');
+      if(el.dataset.vitrine==='trabalhos'){var c=el.dataset.vcat,L=(j.trabalhos||[]).filter(function(t){return !c||t.cat===c;}).slice(0,c?6:9);if(!L.length)return;
+        el.innerHTML=L.map(function(t){var m=midia(t.link);if(!m)return '';var at=m.embed?' data-embed="'+esc(m.embed)+'"':m.video?' data-video="'+esc(m.video)+'"':' data-img="'+esc(m.img)+'"';
+          var vis=m.thumb?'<img src="'+esc(m.thumb)+'" alt="'+esc(t.titulo)+'" loading="lazy" referrerpolicy="no-referrer">':'<video src="'+esc(m.video)+'#t=0.5" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video>';
+          var pl=(d.querySelector('.work .pl')||{}).innerHTML||'▶';
+          return '<div class="work vit in" role="button" tabindex="0"'+at+' aria-label="Assistir: '+esc(t.titulo)+'">'+vis+'<span class="pl">'+pl+'</span><div class="meta"><small>'+esc(t.cliente||CAT[t.cat]||'')+'</small><b>'+esc(t.titulo)+'</b></div></div>';}).join('');
+        el.querySelectorAll('.work').forEach(function(w){w.addEventListener('click',function(){if(window.caAbreW)window.caAbreW(w);});});
+        if(el.children.length&&sec)sec.hidden=false;}
+      if(el.dataset.vitrine==='depoimentos'){var D=j.depoimentos||[];if(!D.length)return;
+        el.innerHTML=D.slice(0,6).map(function(x){return '<figure class="dep"><blockquote>“'+esc(x.texto)+'”</blockquote><figcaption><b>'+esc(x.nome)+'</b><span>'+esc([x.cargo,x.empresa].filter(Boolean).join(' · '))+'</span></figcaption></figure>';}).join('');
+        if(sec)sec.hidden=false;}
+      if(sec&&!sec.hidden)sec.querySelectorAll('.rv').forEach(function(r){r.classList.add('in');});});
+  }).catch(function(){});})();

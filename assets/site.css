@@ -500,3 +500,9 @@ html{color-scheme:dark}
 }
 @keyframes dica{0%,70%{opacity:1}100%{opacity:0}}
 .lb{z-index:170}.lb .x{color:#fff;z-index:2;display:grid;place-items:center}
+
+/* vitrine do CRM */
+.work.vit img,.work.vit video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.dep{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.dep blockquote{margin:0;font-size:17px;line-height:1.55;color:var(--tx)}.dep figcaption b{display:block;font-weight:700}.dep figcaption span{color:var(--mu);font-size:14px}
