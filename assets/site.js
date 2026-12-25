@@ -191,11 +191,6 @@
           return '<div class="work vit in" role="button" tabindex="0"'+at+' aria-label="Assistir: '+esc(t.titulo)+'">'+vis+'<span class="pl">'+pl+'</span><div class="meta"><small>'+esc(t.cliente||CAT[t.cat]||'')+'</small><b>'+esc(t.titulo)+'</b></div></div>';}).join('');
         el.querySelectorAll('.work').forEach(function(w){w.addEventListener('click',function(){if(window.caAbreW)window.caAbreW(w);});});
         if(el.children.length&&sec)sec.hidden=false;}
-      if(el.dataset.vitrine==='antesdepois'){var c2=el.dataset.vcat,A=(j.trabalhos||[]).filter(function(t){return t.antes&&t.depois&&(!c2||t.cat===c2);}).slice(0,4);if(!A.length)return;
-        var im=function(u){var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{10,})/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1600':u;};
-        el.innerHTML=A.map(function(t){return '<figure class="ad"><div class="ad-box" style="--p:50%"><img src="'+esc(im(t.depois))+'" alt="Depois — '+esc(t.titulo)+'" loading="lazy" referrerpolicy="no-referrer"><div class="ad-antes"><img src="'+esc(im(t.antes))+'" alt="Antes — '+esc(t.titulo)+'" loading="lazy" referrerpolicy="no-referrer"></div><span class="ad-l a">Antes</span><span class="ad-l d">Depois</span><span class="ad-h" aria-hidden="true"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: '+esc(t.titulo)+'"></div><figcaption><small>'+esc(t.cliente||CAT[t.cat]||'')+'</small><b>'+esc(t.titulo)+'</b></figcaption></figure>';}).join('');
-        el.querySelectorAll('.ad-box').forEach(function(bx){var r=bx.querySelector('input');r.addEventListener('input',function(){bx.style.setProperty('--p',r.value+'%');});});
-        if(sec)sec.hidden=false;}
       if(el.dataset.vitrine==='depoimentos'){var D=j.depoimentos||[];if(!D.length)return;
         el.innerHTML=D.slice(0,6).map(function(x){return '<figure class="dep"><blockquote>“'+esc(x.texto)+'”</blockquote><figcaption><b>'+esc(x.nome)+'</b><span>'+esc([x.cargo,x.empresa].filter(Boolean).join(' · '))+'</span></figcaption></figure>';}).join('');
         if(sec)sec.hidden=false;}
