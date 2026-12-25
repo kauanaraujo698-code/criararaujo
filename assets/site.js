@@ -159,3 +159,7 @@
   if(!v)setTimeout(mostra,1200);
   d.addEventListener('click',function(e){if(e.target.closest('[data-cookies]')){e.preventDefault();mostra();}});
 })();
+// ---------- contagem de visitas (anônima, sem cookies; 1 por sessão) ----------
+(function(){try{if(sessionStorage.getItem('ca_v'))return;sessionStorage.setItem('ca_v','1');
+  var b=JSON.stringify({r:'visita',ref:document.referrer||'',q:location.search||'',pg:location.pathname});
+  fetch('https://aacqnlqoodsqnoitoesn.supabase.co/functions/v1/site',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});}catch(e){}})();
