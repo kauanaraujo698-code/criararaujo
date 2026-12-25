@@ -95,3 +95,52 @@
     open('https://wa.me/5519993392003?text='+encodeURIComponent(msg),'_blank');});
   d.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.addEventListener('click',function(){if(window.caTrack)caTrack('clique_whatsapp',{local:a.dataset.local||''},'Contact');});});
 })();
+// ---------- marcar conversa + assistente do site ----------
+(function(){
+  var d=document,API='https://aacqnlqoodsqnoitoesn.supabase.co/functions/v1/site';
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var tr=function(ev,p){if(window.caTrack)caTrack(ev,p||{},'Contact');};
+  // modal de agendamento
+  var md=d.createElement('div');md.className='agm';md.hidden=true;md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');md.setAttribute('aria-label','Marcar conversa');
+  md.innerHTML='<div class="agb"><button class="agx" aria-label="Fechar">×</button><h3>Marcar uma conversa</h3><p class="mu">15 minutos, por ligação ou WhatsApp, para entender o seu negócio. Sem compromisso.</p><div class="agc"></div></div>';
+  d.body.appendChild(md);var box=md.querySelector('.agc'),esc2;
+  function fechar(){md.hidden=true;d.documentElement.style.overflow='';}
+  md.addEventListener('click',function(e){if(e.target===md||e.target.closest('.agx'))fechar();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!md.hidden)fechar();});
+  function abrir(){md.hidden=false;d.documentElement.style.overflow='hidden';tr('abrir_agenda');box.innerHTML='<p class="mu">Carregando horários…</p>';
+    fetch(API+'?r=horarios').then(function(r){return r.json();}).then(function(j){
+      if(!j.dias||!j.dias.length){box.innerHTML='<p>Sem horários livres nos próximos dias. <a href="https://wa.me/5519993392003" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>';return;}
+      var dia=j.dias[0].dia,hora='';
+      function desenha(){
+        var ds=j.dias.map(function(x){return '<button type="button" class="chip'+(x.dia===dia?' on':'')+'" data-d="'+x.dia+'">'+esc(x.rotulo)+'</button>';}).join('');
+        var hs=(j.dias.filter(function(x){return x.dia===dia;})[0]||{horas:[]}).horas.map(function(h){return '<button type="button" class="chip'+(h===hora?' on':'')+'" data-h="'+h+'">'+h+'</button>';}).join('');
+        box.innerHTML='<p class="agl">Dia</p><div class="chips">'+ds+'</div><p class="agl">Horário (Brasília)</p><div class="chips">'+hs+'</div>'+
+        '<form class="agf"><input name="nome" placeholder="Seu nome" required maxlength="80"><input name="whatsapp" placeholder="WhatsApp com DDD" required inputmode="tel" maxlength="25"><input name="empresa" placeholder="Empresa (opcional)" maxlength="80"><textarea name="assunto" rows="2" placeholder="Sobre o que quer conversar? (opcional)" maxlength="400"></textarea><input name="site_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">'+(hora?'Confirmar '+esc(j.dias.filter(function(x){return x.dia===dia;})[0].rotulo)+' às '+hora:'Escolha um horário')+'</button><p class="agm-e" role="alert"></p></form>';
+        box.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){dia=b.dataset.d;hora='';guarda();desenha();restaura();};});
+        box.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){hora=b.dataset.h;guarda();desenha();restaura();};});
+        var f=box.querySelector('form');f.onsubmit=function(e){e.preventDefault();var er=f.querySelector('.agm-e');if(!hora){er.textContent='Escolha um horário.';return;}
+          var bt=f.querySelector('button');bt.disabled=true;bt.textContent='Marcando…';
+          var o={r:'agendar',dia:dia,hora:hora};['nome','whatsapp','empresa','assunto','site_url'].forEach(function(n){o[n]=f.elements[n].value;});
+          fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(r){
+            if(r.ok){tr('agendou_conversa',{dia:dia,hora:hora});box.innerHTML='<div class="agok"><b>Conversa marcada!</b><p>'+esc(j.dias.filter(function(x){return x.dia===dia;})[0].rotulo)+' às '+hora+'. O Kauan vai te chamar no WhatsApp informado.</p></div>';}
+            else{er.textContent=r.error||'Não foi possível marcar.';bt.disabled=false;bt.textContent='Tentar de novo';if(/ocupado/.test(r.error||''))setTimeout(abrir,1200);}
+          }).catch(function(){er.textContent='Sem conexão. Tente de novo ou chame no WhatsApp.';bt.disabled=false;bt.textContent='Tentar de novo';});};
+      }
+      var mem={};function guarda(){var f=box.querySelector('form');if(f)['nome','whatsapp','empresa','assunto'].forEach(function(n){mem[n]=f.elements[n].value;});}
+      function restaura(){var f=box.querySelector('form');if(f)Object.keys(mem).forEach(function(n){f.elements[n].value=mem[n];});}
+      desenha();
+    }).catch(function(){box.innerHTML='<p>Não consegui carregar os horários. <a href="https://wa.me/5519993392003" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>';});}
+  d.addEventListener('click',function(e){var a=e.target.closest('[data-agendar]');if(a){e.preventDefault();abrir();}});
+  // assistente
+  var cb=d.createElement('button');cb.className='chat-fl';cb.setAttribute('aria-label','Tirar dúvidas com o assistente');cb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Dúvidas?</span>';
+  var cp=d.createElement('div');cp.className='chat-p';cp.hidden=true;cp.setAttribute('role','dialog');cp.setAttribute('aria-label','Assistente da Criar Araújo');
+  cp.innerHTML='<div class="chat-h"><b>Assistente Criar Araújo</b><button aria-label="Fechar">×</button></div><div class="chat-m" aria-live="polite"><div class="cm a">Oi! Posso tirar dúvidas sobre vídeos, anúncios, social media e sites. O que você precisa?</div></div><form class="chat-f"><input placeholder="Digite sua dúvida…" maxlength="600" aria-label="Sua mensagem"><button aria-label="Enviar">➤</button></form><div class="chat-a"><a href="https://wa.me/5519993392003" target="_blank" rel="noopener" data-local="assistente">Falar no WhatsApp</a><a href="#" data-agendar>Marcar conversa</a></div>';
+  d.body.appendChild(cb);d.body.appendChild(cp);
+  var ms=[],lista=cp.querySelector('.chat-m'),ff=cp.querySelector('form'),inp=ff.querySelector('input');
+  cb.onclick=function(){cp.hidden=!cp.hidden;if(!cp.hidden){inp.focus();tr('abrir_assistente');}};
+  cp.querySelector('.chat-h button').onclick=function(){cp.hidden=true;};
+  function add(t,q){var el=d.createElement('div');el.className='cm '+q;el.textContent=t;lista.appendChild(el);lista.scrollTop=lista.scrollHeight;return el;}
+  ff.onsubmit=function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';add(t,'u');ms.push({role:'user',content:t});var w=add('…','a w');
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:'chat',msgs:ms})}).then(function(r){return r.json();}).then(function(j){var x=j.text||'Chame no WhatsApp (19) 99339-2003.';w.className='cm a';w.textContent=x;ms.push({role:'assistant',content:x});lista.scrollTop=lista.scrollHeight;})
+    .catch(function(){w.className='cm a';w.textContent='Sem conexão agora. Chame no WhatsApp (19) 99339-2003.';});};
+})();
